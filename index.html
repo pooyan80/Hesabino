@@ -158,7 +158,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .summary{grid-template-columns:1.35fr repeat(3,minmax(0,1fr))}
 .card{min-width:0;padding:19px;border-radius:26px}
 
-/* ===== کارت موجودی کل: چیدمان جدید بدون بریدگی ===== */
 .balance-card{
   position:relative;
   min-width:0;
@@ -228,7 +227,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
   display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
-/* ===== کارت‌های آماری ===== */
 .stat{
   position:relative;min-width:0;min-height:205px;overflow:hidden;
   display:flex;flex-direction:column;
@@ -301,6 +299,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   gap:10px;padding:11px;border-radius:17px;background:rgba(255,255,255,.14);
   border:1px solid var(--stroke);
 }
+.account.editable{grid-template-columns:43px minmax(0,1fr) minmax(0,auto) auto}
 .bank-logo{
   width:43px;height:43px;display:grid;place-items:center;flex:0 0 auto;
   border-radius:14px;color:#fff;font-size:9px;font-weight:900;
@@ -317,6 +316,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
   min-width:0;text-align:left;font-size:10.5px;font-weight:900;line-height:1.5;
   font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
+.account-actions{display:flex;gap:5px;flex:0 0 auto}
+.account-actions button{
+  width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+  color:var(--muted);background:rgba(255,255,255,.22);border:1px solid var(--stroke);
+}
+.account-actions button svg{width:15px;height:15px}
+.account-actions .edit{color:var(--primary)}
+.account-actions .remove{color:var(--red)}
 .banner{
   display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;
   color:#fff;background:linear-gradient(135deg,#151a3b,#6039d1);
@@ -354,6 +361,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   border-color:var(--primary);box-shadow:0 0 0 3px rgba(112,71,235,.12);
 }
 .field select option{color:#111}
+.field-hint{color:var(--muted);font-size:8.5px;line-height:1.6}
 .type-select{
   display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;
   border-radius:15px;background:rgba(255,255,255,.14);border:1px solid var(--stroke);
@@ -515,6 +523,10 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .transaction-icon{width:40px;height:40px;border-radius:13px}
   .transaction-amount strong{font-size:10.5px}
   .account-amount{font-size:10px}
+  .account.editable{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}
+  .account.editable .account-amount{grid-column:2;grid-row:2;text-align:right;margin-top:2px}
+  .account.editable .account-actions{grid-column:3;grid-row:1/3}
+  .account.editable .bank-logo{width:40px;height:40px;grid-row:1/3}
   .mobile-nav{
     position:fixed;right:9px;left:9px;z-index:75;
     bottom:calc(8px + env(safe-area-inset-bottom));min-height:65px;
@@ -856,7 +868,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <section class="page" id="accounts">
       <article class="card glass">
         <div class="panel-head">
-          <div><h2>حساب‌ها و کارت‌ها</h2><p>موجودی به تومان ذخیره می‌شود</p></div>
+          <div><h2>حساب‌ها و کارت‌ها</h2><p>برای ویرایش روی مداد و برای حذف روی سطل بزنید</p></div>
           <button class="primary" onclick="openAccount()">افزودن حساب</button>
         </div>
         <div class="account-list" id="allAccounts"></div>
@@ -881,7 +893,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
             </div>
             <div class="step">
               <div class="step-number">۳</div>
-              <div><strong>فرستنده یا متن پیام را محدود کنید</strong><p>برای هر بانک یک Automation بسازید. فرستنده بانک یا عبارت‌های «بانک ملی»، «بلو» و «بانک آینده» را انتخاب کنید.</p></div>
+              <div><strong>فرستنده را محدود کنید</strong><p>برای هر بانک یک Automation بسازید و در بخش Sender فرستنده همان بانک را انتخاب کنید.</p></div>
             </div>
             <div class="step">
               <div class="step-number">۴</div>
@@ -889,7 +901,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
             </div>
             <div class="step">
               <div class="step-number">۵</div>
-              <div><strong>اکشن URL را بسازید</strong><p>آدرس زیر را وارد کنید و خروجی URL Encode را بعد از sms= قرار دهید.</p></div>
+              <div><strong>اکشن Text را بسازید</strong><p>آدرس زیر را وارد کنید و خروجی URL Encode را بعد از sms= قرار دهید.</p></div>
             </div>
             <div class="step">
               <div class="step-number">۶</div>
@@ -1088,7 +1100,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <div class="modal-backdrop" id="accountModal" onclick="closeBackdrop(event,'accountModal')">
   <div class="modal">
     <div class="modal-head">
-      <h2>افزودن حساب</h2>
+      <h2 id="accountModalTitle">افزودن حساب</h2>
       <button class="icon-btn" onclick="closeModal('accountModal')" aria-label="بستن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 6l12 12M18 6L6 18"/>
@@ -1113,11 +1125,12 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <input id="accountLast4" maxlength="4" inputmode="numeric" placeholder="اختیاری">
       </div>
       <div class="field">
-        <label>موجودی اولیه به تومان</label>
+        <label id="accountBalanceLabel">موجودی اولیه به تومان</label>
         <input id="accountBalance" inputmode="numeric" placeholder="۰">
+        <span class="field-hint" id="accountBalanceHint"></span>
       </div>
       <div class="field full">
-        <button class="primary" type="submit">ذخیره حساب</button>
+        <button class="primary" type="submit" id="accountSubmit">ذخیره حساب</button>
       </div>
     </form>
   </div>
@@ -1189,6 +1202,7 @@ let selectedType="expense";
 let currentFilter="all";
 let parsedTransaction=null;
 let shortcutTransaction=null;
+let editingAccountId=null;
 let toastTimer;
 
 const pageInfo={
@@ -1196,7 +1210,7 @@ const pageInfo={
   transactions:["تراکنش‌ها","مدیریت درآمدها و هزینه‌ها"],
   sms:["ورود پیامک بانکی","پارسر بانک ملی، بلوبانک و آینده"],
   budgets:["بودجه‌های ماهانه","کنترل سقف هزینه‌ها"],
-  accounts:["حساب‌ها و کارت‌ها","مدیریت موجودی به تومان"],
+  accounts:["حساب‌ها و کارت‌ها","افزودن، ویرایش و حذف حساب"],
   shortcut:["راه‌اندازی Shortcuts","ورود نیمه‌خودکار پیامک در آیفون"],
   settings:["تنظیمات و بکاپ","حفظ و بازیابی اطلاعات شخصی"]
 };
@@ -1229,6 +1243,14 @@ function putItem(store,item){
   return new Promise((resolve,reject)=>{
     const request=db.transaction(store,"readwrite").objectStore(store).put(item);
     request.onsuccess=()=>resolve(item);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+function deleteItem(store,id){
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction(store,"readwrite").objectStore(store).delete(id);
+    request.onsuccess=()=>resolve();
     request.onerror=()=>reject(request.error);
   });
 }
@@ -1343,7 +1365,31 @@ function openTransaction(){
   openModal("transactionModal");
 }
 
-function openAccount(){openModal("accountModal")}
+function openAccount(id){
+  const form=document.getElementById("accountForm");
+  form.reset();
+  editingAccountId=null;
+  const account=id?accounts.find(a=>a.id===id):null;
+
+  if(account){
+    editingAccountId=account.id;
+    document.getElementById("accountName").value=account.name||"";
+    document.getElementById("accountBank").value=account.bank||"سایر";
+    document.getElementById("accountLast4").value=account.last4||"";
+    document.getElementById("accountBalance").value=Number(account.balance||0);
+    document.getElementById("accountModalTitle").textContent="ویرایش حساب";
+    document.getElementById("accountBalanceLabel").textContent="موجودی فعلی به تومان";
+    document.getElementById("accountBalanceHint").textContent="برای اصلاح دستی موجودی، عدد را تغییر دهید؛ تراکنش‌های قبلی دست‌نخورده می‌مانند.";
+    document.getElementById("accountSubmit").textContent="ذخیره تغییرات";
+  }else{
+    document.getElementById("accountModalTitle").textContent="افزودن حساب";
+    document.getElementById("accountBalanceLabel").textContent="موجودی اولیه به تومان";
+    document.getElementById("accountBalanceHint").textContent="";
+    document.getElementById("accountSubmit").textContent="ذخیره حساب";
+  }
+  openModal("accountModal");
+}
+
 function openBudget(){openModal("budgetModal")}
 
 function selectType(button){
@@ -1354,20 +1400,64 @@ function selectType(button){
 
 async function saveAccount(event){
   event.preventDefault();
-  const item={
-    id:generateId("acc"),
-    name:document.getElementById("accountName").value.trim(),
-    bank:document.getElementById("accountBank").value,
-    last4:normalizeDigits(document.getElementById("accountLast4").value),
-    balance:parseNumber(document.getElementById("accountBalance").value),
-    createdAt:new Date().toISOString()
-  };
-  await putItem("accounts",item);
-  accounts.unshift(item);
+  const name=document.getElementById("accountName").value.trim();
+  const bank=document.getElementById("accountBank").value;
+  const last4=normalizeDigits(document.getElementById("accountLast4").value).replace(/\D/g,"").slice(-4);
+  const balance=parseNumber(document.getElementById("accountBalance").value);
+
+  if(editingAccountId){
+    const account=accounts.find(a=>a.id===editingAccountId);
+    if(!account)return showToast("حساب پیدا نشد");
+    account.name=name;
+    account.bank=bank;
+    account.last4=last4;
+    account.balance=balance;
+    account.updatedAt=new Date().toISOString();
+    await putItem("accounts",account);
+
+    const label=getAccountLabel(account.id);
+    for(const tx of transactions.filter(t=>t.accountId===account.id)){
+      tx.accountLabel=label;
+      await putItem("transactions",tx);
+    }
+    showToast("حساب ویرایش شد");
+  }else{
+    const item={
+      id:generateId("acc"),
+      name,bank,last4,balance,
+      createdAt:new Date().toISOString()
+    };
+    await putItem("accounts",item);
+    accounts.unshift(item);
+    showToast("حساب روی آیفون ذخیره شد");
+  }
+
+  editingAccountId=null;
   event.target.reset();
   closeModal("accountModal");
   renderAll();
-  showToast("حساب روی آیفون ذخیره شد");
+}
+
+async function deleteAccount(id){
+  const account=accounts.find(a=>a.id===id);
+  if(!account)return;
+  const linked=transactions.filter(t=>t.accountId===id).length;
+  const message=linked
+    ? `حساب «${account.name}» حذف شود؟ ${faNumber(linked)} تراکنش مرتبط باقی می‌ماند و فقط ارتباطش با این حساب برداشته می‌شود.`
+    : `حساب «${account.name}» حذف شود؟`;
+  if(!confirm(message))return;
+
+  await deleteItem("accounts",id);
+  accounts=accounts.filter(a=>a.id!==id);
+
+  for(const tx of transactions.filter(t=>t.accountId===id)){
+    tx.accountId="";
+    tx.accountLabel="حساب حذف‌شده";
+    await putItem("transactions",tx);
+  }
+
+  renderAll();
+  showToast("حساب حذف شد");
 }
 
 async function saveManualTransaction(event){
@@ -1533,27 +1623,40 @@ function setFilter(filter,button){
   renderTransactions();
 }
 
-function accountHtml(account){
+function accountHtml(account,editable=false){
   const style=bankStyle(account.bank);
+  const actions=editable?`
+      <div class="account-actions">
+        <button class="edit" type="button" onclick="openAccount('${account.id}')" aria-label="ویرایش حساب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/>
+          </svg>
+        </button>
+        <button class="remove" type="button" onclick="deleteAccount('${account.id}')" aria-label="حذف حساب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
+          </svg>
+        </button>
+      </div>`:"";
   return `
-    <div class="account">
+    <div class="account${editable?" editable":""}">
       <div class="bank-logo" style="background:linear-gradient(135deg,${style[0]},${style[1]})">${style[2]}</div>
       <div class="account-info">
         <strong>${escapeHtml(account.name)}</strong>
         <small>${escapeHtml(account.bank)}${account.last4?" •••• "+escapeHtml(account.last4):""}</small>
       </div>
       <div class="account-amount">${displayAmount(account.balance)}</div>
+      ${actions}
     </div>
   `;
 }
 
 function renderAccounts(){
-  const html=accounts.map(accountHtml).join("");
   document.getElementById("allAccounts").innerHTML=accounts.length
-    ? html
+    ? accounts.map(a=>accountHtml(a,true)).join("")
     : emptyHtml("هیچ حسابی اضافه نشده","کارت بانک ملی، بلوبانک، آینده یا کیف پول نقدی را اضافه کنید.","افزودن حساب","openAccount()");
   document.getElementById("dashboardAccounts").innerHTML=accounts.length
-    ? `<div class="account-list">${accounts.slice(0,4).map(accountHtml).join("")}</div>`
+    ? `<div class="account-list">${accounts.slice(0,4).map(a=>accountHtml(a,false)).join("")}</div>`
     : emptyHtml("حسابی وجود ندارد","برای محاسبه موجودی، اولین حساب را اضافه کنید.","افزودن حساب","openAccount()",true);
 }
 
@@ -1644,6 +1747,7 @@ function extractLast4(text){
   const normalized=normalizeDigits(text);
   const masked=normalized.match(/(?:\*{2,}|X{2,}|x{2,})\s*(\d{4})/);
   if(masked)return masked[1];
+
   const labelled=normalized.match(/(?:کارت|حساب)[^\d]{0,20}(?:\d[\s-]*){4,16}/i);
   if(labelled){
     const digits=labelled[0].replace(/\D/g,"");
@@ -1663,14 +1767,20 @@ function parseBankSms(text,source="sms"){
 
   const title=type==="income"
     ? `واریز ${bank}`
-    : /خرید|خريد/.test(text)?`خرید با ${bank}`:`برداشت ${bank}`;
+    : /خرید|خريد/.test(text)
+      ? `خرید با ${bank}`
+      : `برداشت ${bank}`;
 
   return {
     id:generateId("tx"),
     type,
     amount,
     title,
-    category:type==="income"?"سایر":/خرید|خريد/.test(text)?"خرید روزانه":"سایر",
+    category:type==="income"
+      ?"سایر"
+      :/خرید|خريد/.test(text)
+        ?"خرید روزانه"
+        :"سایر",
     accountId:"",
     accountLabel:last4?"کارت • "+last4:bank,
     source,
@@ -1703,9 +1813,14 @@ function showParsedResult(result){
 
 async function confirmParsed(){
   if(!parsedTransaction)return;
+
   linkTransactionAccount(parsedTransaction);
   await saveTransactionAndBalance(parsedTransaction);
-  if(parsedTransaction.detectedBalance!==null)await applyDetectedBalance(parsedTransaction);
+
+  if(parsedTransaction.detectedBalance!==null){
+    await applyDetectedBalance(parsedTransaction);
+  }
+
   parsedTransaction=null;
   document.getElementById("smsInput").value="";
   document.getElementById("parserResult").classList.remove("show");
@@ -1716,8 +1831,15 @@ async function confirmParsed(){
 
 function linkTransactionAccount(item){
   let account=null;
-  if(item.last4)account=accounts.find(a=>a.last4===item.last4);
-  if(!account)account=accounts.find(a=>a.bank===item.bank);
+
+  if(item.last4){
+    account=accounts.find(a=>a.last4===item.last4);
+  }
+
+  if(!account){
+    account=accounts.find(a=>a.bank===item.bank);
+  }
+
   if(account){
     item.accountId=account.id;
     item.accountLabel=getAccountLabel(account.id);
@@ -1726,9 +1848,11 @@ function linkTransactionAccount(item){
 
 async function applyDetectedBalance(item){
   if(item.detectedBalance===null)return;
+
   const account=accounts.find(a=>a.id===item.accountId);
   if(account){
     account.balance=item.detectedBalance;
+    account.updatedAt=new Date().toISOString();
     await putItem("accounts",account);
   }
 }
@@ -1755,7 +1879,9 @@ async function processShortcutInput(){
     document.getElementById("confirmBank").textContent=result.bank;
     document.getElementById("confirmType").textContent=result.type==="income"?"واریز":"برداشت";
     document.getElementById("confirmAmount").textContent=faNumber(result.amount)+" تومان";
-    document.getElementById("confirmAccount").textContent=result.last4?"•••• "+result.last4:"شناسایی نشده";
+    document.getElementById("confirmAccount").textContent=result.last4
+      ?"•••• "+result.last4
+      :result.accountLabel||"شناسایی نشده";
     openModal("shortcutConfirmModal");
   }else{
     await confirmShortcutTransaction();
@@ -1764,8 +1890,13 @@ async function processShortcutInput(){
 
 async function confirmShortcutTransaction(){
   if(!shortcutTransaction)return;
+
   await saveTransactionAndBalance(shortcutTransaction);
-  if(shortcutTransaction.detectedBalance!==null)await applyDetectedBalance(shortcutTransaction);
+
+  if(shortcutTransaction.detectedBalance!==null){
+    await applyDetectedBalance(shortcutTransaction);
+  }
+
   shortcutTransaction=null;
   closeModal("shortcutConfirmModal");
   renderAll();
@@ -1800,9 +1931,9 @@ async function toggleBalanceSetting(button){
   renderSummary();
 }
 
-function toggleBalance(){
+async function toggleBalance(){
   settings.hideBalance=!settings.hideBalance;
-  saveSetting("hideBalance",settings.hideBalance);
+  await saveSetting("hideBalance",settings.hideBalance);
   document.getElementById("privacySwitch").classList.toggle("on",settings.hideBalance);
   renderSummary();
 }
@@ -1811,7 +1942,11 @@ async function toggleCompact(button){
   button.classList.toggle("on");
   await saveSetting("compactNumbers",button.classList.contains("on"));
   renderAll();
-  showToast(settings.compactNumbers?"عددها خلاصه نمایش داده می‌شوند":"عددها کامل نمایش داده می‌شوند");
+  showToast(
+    settings.compactNumbers
+      ?"عددها خلاصه نمایش داده می‌شوند"
+      :"عددها کامل نمایش داده می‌شوند"
+  );
 }
 
 async function toggleSetting(button,key){
@@ -1831,14 +1966,20 @@ async function exportBackup(){
     budgets,
     settings
   };
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
   const url=URL.createObjectURL(blob);
   const anchor=document.createElement("a");
+
   anchor.href=url;
   anchor.download=`hesabino-backup-${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   showToast("فایل بکاپ ساخته شد");
 }
@@ -1846,46 +1987,90 @@ async function exportBackup(){
 async function importBackup(event){
   const file=event.target.files[0];
   if(!file)return;
+
   try{
     const data=JSON.parse(await file.text());
-    if(!Array.isArray(data.accounts)||!Array.isArray(data.transactions))throw new Error();
 
-    for(const item of data.accounts)await putItem("accounts",item);
-    for(const item of data.transactions)await putItem("transactions",item);
-    for(const item of data.budgets||[])await putItem("budgets",item);
-    for(const [key,value] of Object.entries(data.settings||{}))await saveSetting(key,value);
+    if(!Array.isArray(data.accounts)||!Array.isArray(data.transactions)){
+      throw new Error("invalid-backup");
+    }
+
+    for(const item of data.accounts){
+      await putItem("accounts",item);
+    }
+
+    for(const item of data.transactions){
+      await putItem("transactions",item);
+    }
+
+    for(const item of data.budgets||[]){
+      await putItem("budgets",item);
+    }
+
+    for(const [key,value] of Object.entries(data.settings||{})){
+      await saveSetting(key,value);
+    }
 
     await loadData();
     showToast("بکاپ با موفقیت بازیابی شد");
   }catch{
     showToast("فایل بکاپ معتبر نیست");
   }
+
   event.target.value="";
 }
 
 async function confirmReset(){
   if(!confirm("تمام حساب‌ها، تراکنش‌ها و بودجه‌ها پاک شوند؟"))return;
   if(!confirm("این عملیات قابل بازگشت نیست. ادامه می‌دهید؟"))return;
+
   const theme=settings.theme;
-  for(const store of STORES)await clearStore(store);
-  accounts=[];transactions=[];budgets=[];
-  settings={theme,hideBalance:false,confirmShortcut:true,compactNumbers:false};
+
+  for(const store of STORES){
+    await clearStore(store);
+  }
+
+  accounts=[];
+  transactions=[];
+  budgets=[];
+  settings={
+    theme,
+    hideBalance:false,
+    confirmShortcut:true,
+    compactNumbers:false
+  };
+
   await saveSetting("theme",theme);
+  await saveSetting("hideBalance",false);
+  await saveSetting("confirmShortcut",true);
+  await saveSetting("compactNumbers",false);
+
   applySettings();
   renderAll();
   showToast("تمام اطلاعات پاک شد");
 }
 
 function shortcutBaseUrl(){
-  return location.protocol.startsWith("http")
-    ? location.origin+location.pathname+"?sms=[Encoded Message]"
-    : "https://USERNAME.github.io/hesabino/?sms=[Encoded Message]";
+  if(location.protocol.startsWith("http")){
+    const cleanPath=location.pathname.endsWith("/")
+      ?location.pathname
+      :location.pathname.replace(/\/[^/]*$/,"/");
+
+    return location.origin+cleanPath+"?sms=[Encoded Message]";
+  }
+
+  return "https://USERNAME.github.io/hesabino/?sms=[Encoded Message]";
 }
 
 function copyShortcutUrl(){
   const text=shortcutBaseUrl();
   document.getElementById("shortcutUrl").textContent=text;
-  if(!navigator.clipboard)return showToast("آدرس را دستی کپی کنید");
+
+  if(!navigator.clipboard){
+    showToast("آدرس را دستی کپی کنید");
+    return;
+  }
+
   navigator.clipboard.writeText(text)
     .then(()=>showToast("قالب آدرس کپی شد"))
     .catch(()=>showToast("آدرس را دستی کپی کنید"));
@@ -1908,11 +2093,18 @@ function showToast(message){
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){
     closeMenu();
-    ["transactionModal","accountModal","budgetModal","shortcutConfirmModal"].forEach(closeModal);
+    [
+      "transactionModal",
+      "accountModal",
+      "budgetModal",
+      "shortcutConfirmModal"
+    ].forEach(closeModal);
   }
 });
 
-window.addEventListener("resize",()=>{if(innerWidth>850)closeMenu()});
+window.addEventListener("resize",()=>{
+  if(innerWidth>850)closeMenu();
+});
 
 async function init(){
   try{
