@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="حسابینو">
 <meta name="format-detection" content="telephone=no">
 <title>حسابینو | حسابداری شخصی</title>
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -96,11 +98,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 21px}
 .logo{
   width:46px;height:46px;display:grid;place-items:center;flex:0 0 auto;
-  border-radius:16px;color:#fff;
+  border-radius:16px;color:#fff;overflow:hidden;
   background:linear-gradient(135deg,var(--primary),#18bdd0);
   box-shadow:0 13px 29px rgba(112,71,235,.3);
 }
 .logo svg{width:25px;height:25px}
+.logo img{display:block;width:100%;height:100%;object-fit:cover}
+.logo img+svg{display:none}
+.top-logo{display:none}
 .brand strong{display:block;font-size:18px}
 .brand small{display:block;color:var(--muted);font-size:10px}
 .nav{display:grid;gap:5px}
@@ -405,6 +410,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
   }
   .topbar{top:max(9px,env(safe-area-inset-top));min-height:62px;padding:9px 10px;border-radius:20px}
   .menu-button{display:grid}
+  .top-logo{display:grid;width:40px;height:40px;border-radius:13px;box-shadow:0 8px 18px rgba(112,71,235,.25)}
+  .top-logo svg{width:21px;height:21px}
   .page-title h1{font-size:15px}
   .page-title p{display:none}
   .desktop-add{display:none}
@@ -471,6 +478,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <aside class="sidebar glass" id="sidebar">
     <div class="brand">
       <div class="logo">
+        <img src="logo.png" alt="لوگوی حسابینو" onerror="this.remove()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <path d="M7 16l3-4 3 2 4-6"/>
@@ -551,6 +559,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
         </svg>
       </button>
 
+      <div class="logo top-logo">
+        <img src="logo.png" alt="لوگوی حسابینو" onerror="this.remove()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <path d="M7 16l3-4 3 2 4-6"/>
+        </svg>
+      </div>
+
       <div class="page-title">
         <h1 id="pageTitle">نمای کلی مالی</h1>
         <p id="pageSubtitle">تمام اطلاعات روی همین دستگاه ذخیره می‌شود</p>
@@ -577,7 +593,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <article class="balance-card">
           <div class="balance-top">
             <span>موجودی کل حساب‌ها</span>
-            <button class="icon-btn" onclick="toggleBalance()">
+            <button class="icon-btn" onclick="toggleBalance()" aria-label="نمایش یا پنهان‌کردن موجودی">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
                 <circle cx="12" cy="12" r="2.5"/>
@@ -818,7 +834,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
           <div class="install-card" style="margin-top:14px">
             <h3>نصب روی Home Screen</h3>
-            <p>پس از میزبانی فایل روی HTTPS، آن را فقط با Safari باز کنید.</p>
+            <p>پس از میزبانی فایل روی HTTPS، آن را فقط با Safari باز کنید. اگر فایل logo.png کنار index.html باشد، همان لوگو آیکن اپ می‌شود.</p>
             <div class="install-steps">
               <span class="install-chip">۱. Share</span>
               <span class="install-chip">۲. Add to Home Screen</span>
@@ -926,7 +942,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <div class="modal">
     <div class="modal-head">
       <h2>ثبت تراکنش دستی</h2>
-      <button class="icon-btn" onclick="closeModal('transactionModal')">
+      <button class="icon-btn" onclick="closeModal('transactionModal')" aria-label="بستن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -980,7 +996,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <div class="modal">
     <div class="modal-head">
       <h2>افزودن حساب</h2>
-      <button class="icon-btn" onclick="closeModal('accountModal')">
+      <button class="icon-btn" onclick="closeModal('accountModal')" aria-label="بستن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -1018,7 +1034,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <div class="modal">
     <div class="modal-head">
       <h2>بودجه ماهانه جدید</h2>
-      <button class="icon-btn" onclick="closeModal('budgetModal')">
+      <button class="icon-btn" onclick="closeModal('budgetModal')" aria-label="بستن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -1048,7 +1064,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <div class="modal">
     <div class="modal-head">
       <h2>پیامک بانکی دریافت شد</h2>
-      <button class="icon-btn" onclick="closeModal('shortcutConfirmModal')">
+      <button class="icon-btn" onclick="closeModal('shortcutConfirmModal')" aria-label="بستن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 6l12 12M18 6L6 18"/>
         </svg>
@@ -1645,6 +1661,7 @@ function applySettings(){
   document.getElementById("themeSwitch").classList.toggle("on",settings.theme==="dark");
   document.getElementById("privacySwitch").classList.toggle("on",!!settings.hideBalance);
   document.getElementById("confirmSwitch").classList.toggle("on",settings.confirmShortcut!==false);
+  document.querySelector('meta[name="theme-color"]').content=settings.theme==="dark"?"#080b18":"#101427";
 }
 
 async function toggleTheme(){
@@ -1720,21 +1737,24 @@ async function confirmReset(){
   if(!confirm("این عملیات قابل بازگشت نیست. ادامه می‌دهید؟"))return;
   for(const store of STORES)await clearStore(store);
   accounts=[];transactions=[];budgets=[];
-  settings={theme:"light",hideBalance:false,confirmShortcut:true};
+  settings={theme:settings.theme,hideBalance:false,confirmShortcut:true};
   applySettings();
   renderAll();
   showToast("تمام اطلاعات پاک شد");
 }
 
+function shortcutBaseUrl(){
+  return location.protocol.startsWith("http")
+    ? location.origin+location.pathname+"?sms=[Encoded Message]"
+    : "https://USERNAME.github.io/hesabino/?sms=[Encoded Message]";
+}
+
 function copyShortcutUrl(){
-  const base=location.protocol.startsWith("http")
-    ? location.origin+location.pathname
-    : "https://YOUR-DOMAIN.example/";
-  const text=base+"?sms=[Encoded Message]";
+  const text=shortcutBaseUrl();
+  document.getElementById("shortcutUrl").textContent=text;
   navigator.clipboard?.writeText(text)
     .then(()=>showToast("قالب آدرس کپی شد"))
     .catch(()=>showToast("آدرس را دستی کپی کنید"));
-  document.getElementById("shortcutUrl").textContent=text;
 }
 
 function escapeHtml(value=""){
@@ -1764,10 +1784,7 @@ async function init(){
   try{
     await openDatabase();
     await loadData();
-    const base=location.protocol.startsWith("http")
-      ? location.origin+location.pathname+"?sms=[Encoded Message]"
-      : "https://YOUR-DOMAIN.example/?sms=[Encoded Message]";
-    document.getElementById("shortcutUrl").textContent=base;
+    document.getElementById("shortcutUrl").textContent=shortcutBaseUrl();
     await processShortcutInput();
   }catch(error){
     console.error(error);
