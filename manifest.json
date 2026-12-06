@@ -1,0 +1,14 @@
+ {
+  "name": "حسابینو | حسابداری شخصی",
+  "short_name": "حسابینو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101427",
+  "theme_color": "#101427",
+  "icons": [
+    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
