@@ -1,14 +1,22 @@
- {
+{
   "name": "حسابینو | حسابداری شخصی",
   "short_name": "حسابینو",
+  "description": "اپ فارسی مدیریت مالی شخصی با ثبت دستی، پارس پیامک بانکی و ذخیره‌سازی محلی روی آیفون",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#101427",
   "theme_color": "#101427",
+  "categories": ["finance", "productivity"],
   "icons": [
-    { "src": "logo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+    {
+      "src": "./logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
