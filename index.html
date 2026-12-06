@@ -1933,7 +1933,7 @@ function renderBudgets(){
         </div>
 
         ${percent>=90
-          ?`<div class="notice" style="margin-top:10px">هشدار: بودجه این دسته تقریباً تمام شده است.</div>`
+                    ?`<div class="notice" style="margin-top:10px">هشدار: بودجه این دسته تقریباً تمام شده است.</div>`
           :""}
 
         <button class="danger" style="width:100%;margin-top:10px" onclick="deleteBudget('${budget.id}')">
@@ -2248,11 +2248,17 @@ async function confirmShortcut(){
 }
 
 function shortcutBaseUrl(){
-  const cleanPath=location.pathname.endsWith("/")
-    ? location.pathname
-    : location.pathname.replace(/\/[^/]*$/,"/");
+  let path=location.pathname;
 
-  return location.origin+cleanPath+"?sms=[Encoded Message]";
+  if(path.endsWith("/index.html")){
+    path=path.replace(/index\.html$/,"");
+  }
+
+  if(!path.endsWith("/")){
+    path=path+"/";
+  }
+
+  return location.origin+path+"?sms=[Encoded Message]";
 }
 
 async function copyShortcutUrl(){
@@ -2342,6 +2348,7 @@ async function submitPin(){
 
     document.getElementById("lockScreen").classList.remove("show");
     document.getElementById("cancelPinButton").classList.add("hidden");
+    document.getElementById("pinInput").value="";
 
     pinMode="unlock";
     applySettings();
@@ -2367,6 +2374,7 @@ function showInitialLock(){
   document.getElementById("lockText").textContent="رمز چهاررقمی برنامه را وارد کنید.";
   document.getElementById("unlockButton").textContent="ورود";
   document.getElementById("cancelPinButton").classList.add("hidden");
+  document.getElementById("pinInput").value="";
   document.getElementById("lockScreen").classList.add("show");
 
   setTimeout(()=>document.getElementById("pinInput").focus(),100);
@@ -2532,11 +2540,8 @@ window.addEventListener("resize",()=>{
 });
 
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="hidden"&&settings.pinEnabled){
-    setTimeout(()=>{
-      if(document.visibilityState!=="visible")return;
-      showInitialLock();
-    },300);
+  if(document.visibilityState==="visible"&&settings.pinEnabled&&settings.pinHash){
+    showInitialLock();
   }
 });
 
