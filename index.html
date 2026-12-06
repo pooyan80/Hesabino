@@ -65,13 +65,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   backdrop-filter:blur(25px) saturate(155%);
   -webkit-backdrop-filter:blur(25px) saturate(155%);
 }
-.bg{
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  overflow:hidden;
-  pointer-events:none;
-}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:.3}
 .orb.one{width:55vw;height:55vw;top:-18vw;right:-15vw;background:#8d5cf6}
 .orb.two{width:50vw;height:50vw;bottom:-18vw;left:-15vw;background:#16bbce}
@@ -86,14 +80,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
   gap:18px;
 }
 .sidebar{
-  position:sticky;
-  top:18px;
-  z-index:60;
-  height:calc(100vh - 36px);
-  padding:15px 12px;
-  border-radius:30px;
-  display:flex;
-  flex-direction:column;
+  position:sticky;top:18px;z-index:60;height:calc(100vh - 36px);
+  padding:15px 12px;border-radius:30px;display:flex;flex-direction:column;
 }
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 21px}
 .logo{
@@ -114,7 +102,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   min-height:48px;padding:10px 12px;display:flex;align-items:center;gap:11px;
   border-radius:16px;background:transparent;color:var(--muted);font-weight:700;text-align:right;
 }
-.nav button svg{width:20px;height:20px}
+.nav button svg{width:20px;height:20px;flex:0 0 auto}
 .nav button.active{
   color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));
   box-shadow:0 12px 26px rgba(112,71,235,.27);
@@ -126,8 +114,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
 }
 .storage-row{display:flex;align-items:center;gap:9px}
 .storage-icon{
-  width:36px;height:36px;display:grid;place-items:center;border-radius:12px;
-  color:var(--green);background:rgba(10,168,122,.12);
+  width:36px;height:36px;display:grid;place-items:center;flex:0 0 auto;
+  border-radius:12px;color:var(--green);background:rgba(10,168,122,.12);
 }
 .storage-icon svg{width:18px;height:18px}
 .storage-card strong{display:block;font-size:11px}
@@ -169,36 +157,100 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .grid{display:grid;gap:18px}
 .summary{grid-template-columns:1.35fr repeat(3,minmax(0,1fr))}
 .card{min-width:0;padding:19px;border-radius:26px}
+
+/* ===== کارت موجودی کل: چیدمان جدید بدون بریدگی ===== */
 .balance-card{
-  position:relative;min-height:205px;overflow:hidden;color:#fff;
+  position:relative;
+  min-width:0;
+  min-height:205px;
+  padding:19px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  border-radius:26px;
+  color:#fff;
   background:linear-gradient(145deg,#151a3b,#6038cf 65%,#8965ee);
-  border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 60px rgba(43,34,108,.28);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 24px 60px rgba(43,34,108,.28);
 }
 .balance-card:before,.balance-card:after{
-  content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  content:"";position:absolute;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);pointer-events:none;
 }
 .balance-card:before{width:230px;height:230px;left:-75px;top:-90px}
 .balance-card:after{width:150px;height:150px;left:-35px;top:-50px}
-.balance-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
-.balance-top span{font-size:11px;opacity:.72}
-.balance-top button{background:rgba(255,255,255,.12);color:#fff}
-.balance-number{position:relative;z-index:1;margin-top:25px;font-size:30px;font-weight:900}
-.balance-number small{font-size:11px;font-weight:500;opacity:.7}
-.balance-footer{
-  position:absolute;z-index:1;right:19px;left:19px;bottom:18px;
-  display:flex;justify-content:space-between;gap:12px;
+.balance-top{
+  position:relative;z-index:1;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
 }
+.balance-top span{font-size:11px;opacity:.72}
+.balance-top button{
+  width:38px;height:38px;flex:0 0 auto;
+  background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2);
+}
+.balance-amount{
+  position:relative;z-index:1;
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  padding:14px 0 10px;
+}
+.balance-number{
+  width:100%;
+  min-width:0;
+  font-size:30px;
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.balance-number.size-m{font-size:26px}
+.balance-number.size-s{font-size:22px}
+.balance-number.size-xs{font-size:18px;line-height:1.35}
+.balance-number small{
+  display:inline-block;margin-right:5px;
+  font-size:.38em;font-weight:600;opacity:.75;white-space:nowrap;
+}
+.balance-footer{
+  position:relative;z-index:1;
+  margin-top:auto;
+  display:flex;
+  gap:12px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.balance-footer div{min-width:0}
 .balance-footer span{display:block;font-size:9px;opacity:.62}
-.balance-footer strong{font-size:11px}
-.stat{position:relative;min-height:205px;overflow:hidden}
+.balance-footer strong{
+  display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ===== کارت‌های آماری ===== */
+.stat{
+  position:relative;min-width:0;min-height:205px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
 .stat-icon{
-  width:44px;height:44px;display:grid;place-items:center;border-radius:15px;color:#fff;
+  width:44px;height:44px;display:grid;place-items:center;flex:0 0 auto;
+  border-radius:15px;color:#fff;
 }
 .stat-icon svg{width:20px;height:20px}
-.stat-label{margin-top:20px;color:var(--muted);font-size:11px}
-.stat-value{margin-top:4px;font-size:21px;font-weight:900}
-.stat-value small{display:block;color:var(--muted);font-size:9px;font-weight:500}
-.stat-note{position:absolute;right:19px;bottom:18px;color:var(--muted);font-size:9px}
+.stat-label{margin-top:18px;color:var(--muted);font-size:11px}
+.stat-value{
+  margin-top:5px;min-width:0;
+  font-size:20px;font-weight:900;line-height:1.3;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.stat-value.size-m{font-size:17px}
+.stat-value.size-s{font-size:15px}
+.stat-value.size-xs{font-size:13px}
+.stat-value small{
+  display:block;margin-top:3px;color:var(--muted);font-size:9px;font-weight:500;
+}
+.stat-note{margin-top:auto;padding-top:10px;color:var(--muted);font-size:9px}
 .two-col{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
 .panel-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;
@@ -217,41 +269,54 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .empty-icon svg{width:30px;height:30px}
 .empty h3{margin:0;font-size:14px}
 .empty p{max-width:420px;margin:7px auto 16px;color:var(--muted);font-size:10px;line-height:1.9}
-.empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .transaction-list{display:grid}
 .transaction{
-  display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;
+  display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,auto);align-items:center;
   gap:11px;padding:12px 0;border-bottom:1px solid var(--line);
 }
 .transaction:last-child{border-bottom:0}
 .transaction-icon{
-  width:44px;height:44px;display:grid;place-items:center;border-radius:15px;
+  width:44px;height:44px;display:grid;place-items:center;flex:0 0 auto;border-radius:15px;
 }
 .transaction-icon svg{width:20px;height:20px}
 .transaction-info{min-width:0}
 .transaction-info strong{
   display:block;overflow:hidden;font-size:12px;white-space:nowrap;text-overflow:ellipsis;
 }
-.transaction-info small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
-.transaction-amount{text-align:left}
-.transaction-amount strong{display:block;font-size:11.5px}
+.transaction-info small{
+  display:block;margin-top:3px;overflow:hidden;color:var(--muted);
+  font-size:9px;white-space:nowrap;text-overflow:ellipsis;
+}
+.transaction-amount{min-width:0;text-align:left}
+.transaction-amount strong{
+  display:block;font-size:11.5px;line-height:1.5;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
 .transaction-amount small{display:block;margin-top:3px;color:var(--muted);font-size:8px}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
 .account-list{display:grid;gap:10px}
 .account{
-  display:grid;grid-template-columns:43px minmax(0,1fr) auto;align-items:center;
+  display:grid;grid-template-columns:43px minmax(0,1fr) minmax(0,auto);align-items:center;
   gap:10px;padding:11px;border-radius:17px;background:rgba(255,255,255,.14);
   border:1px solid var(--stroke);
 }
 .bank-logo{
-  width:43px;height:43px;display:grid;place-items:center;border-radius:14px;
-  color:#fff;font-size:9px;font-weight:900;
+  width:43px;height:43px;display:grid;place-items:center;flex:0 0 auto;
+  border-radius:14px;color:#fff;font-size:9px;font-weight:900;
 }
 .account-info{min-width:0}
-.account-info strong{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.account-info small{display:block;color:var(--muted);font-size:8.5px}
-.account-amount{text-align:left;font-size:10.5px;font-weight:900}
+.account-info strong{
+  display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.account-info small{
+  display:block;overflow:hidden;color:var(--muted);font-size:8.5px;
+  white-space:nowrap;text-overflow:ellipsis;
+}
+.account-amount{
+  min-width:0;text-align:left;font-size:10.5px;font-weight:900;line-height:1.5;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
 .banner{
   display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;
   color:#fff;background:linear-gradient(135deg,#151a3b,#6039d1);
@@ -268,9 +333,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   margin-right:auto;flex:0 0 auto;padding:9px 12px;border-radius:12px;
   color:#321b75;background:#fff;font-size:9.5px;font-weight:900;
 }
-.filter-row{
-  display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;
-}
+.filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .filter-row::-webkit-scrollbar{display:none}
 .chip{
   min-height:35px;padding:7px 12px;flex:0 0 auto;border-radius:20px;
@@ -279,7 +342,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 }
 .chip.active{color:#fff;background:var(--primary);border-color:transparent}
 .form-grid{grid-template-columns:1fr 1fr}
-.field{display:flex;flex-direction:column;gap:6px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{color:var(--muted);font-size:10px;font-weight:700}
 .field input,.field select,.field textarea{
@@ -306,6 +369,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   gap:12px;padding:12px 13px;border-radius:18px;
   background:rgba(255,255,255,.14);border:1px solid var(--stroke);
 }
+.setting>div{min-width:0}
 .setting strong{display:block;font-size:11.5px}
 .setting small{display:block;margin-top:3px;color:var(--muted);font-size:8.5px;line-height:1.6}
 .switch{width:48px;height:28px;flex:0 0 auto;padding:3px;border-radius:20px;background:var(--line)}
@@ -337,20 +401,24 @@ button:disabled{cursor:not-allowed;opacity:.55}
 }
 .parser-result.show{display:block}
 .parser-result h3{margin:0 0 8px;color:var(--green);font-size:12px}
-.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.result-item{padding:9px;border-radius:11px;background:rgba(255,255,255,.2)}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.result-item{min-width:0;padding:9px;border-radius:11px;background:rgba(255,255,255,.2)}
 .result-item span{display:block;color:var(--muted);font-size:8px}
-.result-item strong{display:block;margin-top:2px;font-size:10px}
+.result-item strong{display:block;margin-top:2px;font-size:10px;overflow-wrap:anywhere}
 .budget-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .budget{
-  padding:17px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid var(--stroke);
+  min-width:0;padding:17px;border-radius:22px;
+  background:rgba(255,255,255,.14);border:1px solid var(--stroke);
 }
 .budget-top{display:flex;justify-content:space-between;gap:10px}
 .budget-top strong{font-size:11.5px}
-.budget-top span{color:var(--muted);font-size:8.5px}
+.budget-top span{color:var(--muted);font-size:8.5px;white-space:nowrap}
 .progress{height:8px;margin-top:15px;overflow:hidden;border-radius:8px;background:var(--line)}
 .progress i{display:block;height:100%;border-radius:inherit}
-.budget-foot{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:8.5px}
+.budget-foot{
+  display:flex;justify-content:space-between;gap:8px;margin-top:8px;
+  color:var(--muted);font-size:8.5px;
+}
 .modal-backdrop{
   position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;
   padding:18px;background:rgba(6,8,22,.54);backdrop-filter:blur(8px);
@@ -378,7 +446,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .mobile-nav,.fab,.scrim{display:none}
 .file-input{display:none}
 .install-card{
-  padding:16px;border-radius:22px;background:linear-gradient(135deg,rgba(112,71,235,.12),rgba(22,143,214,.08));
+  padding:16px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(112,71,235,.12),rgba(22,143,214,.08));
   border:1px solid var(--stroke);
 }
 .install-card h3{margin:0;font-size:13px}
@@ -391,7 +460,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 @media(max-width:1180px){
   .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .balance-card{grid-column:span 2}
+  .balance-card{grid-column:span 2;min-height:180px}
   .two-col{grid-template-columns:1fr}
 }
 @media(max-width:850px){
@@ -405,12 +474,15 @@ button:disabled{cursor:not-allowed;opacity:.55}
   }
   .sidebar.open{transform:none}
   .scrim.show{
-    display:block;position:fixed;inset:0;z-index:90;background:rgba(5,7,20,.52);
-    backdrop-filter:blur(5px);
+    display:block;position:fixed;inset:0;z-index:90;
+    background:rgba(5,7,20,.52);backdrop-filter:blur(5px);
   }
   .topbar{top:max(9px,env(safe-area-inset-top));min-height:62px;padding:9px 10px;border-radius:20px}
   .menu-button{display:grid}
-  .top-logo{display:grid;width:40px;height:40px;border-radius:13px;box-shadow:0 8px 18px rgba(112,71,235,.25)}
+  .top-logo{
+    display:grid;width:40px;height:40px;border-radius:13px;
+    box-shadow:0 8px 18px rgba(112,71,235,.25);
+  }
   .top-logo svg{width:21px;height:21px}
   .page-title h1{font-size:15px}
   .page-title p{display:none}
@@ -418,18 +490,31 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .page.active,.grid{gap:10px}
   .card{padding:15px;border-radius:21px}
   .summary{grid-template-columns:1fr 1fr}
-  .balance-card{grid-column:1/-1;min-height:185px;border-radius:22px}
-  .balance-number{font-size:27px}
-  .stat{min-height:155px}
-  .stat-icon{width:39px;height:39px;border-radius:13px}
+  .balance-card{
+    grid-column:1/-1;min-height:0;padding:16px;border-radius:22px;
+  }
+  .balance-amount{padding:12px 0 12px}
+  .balance-number{font-size:25px}
+  .balance-number.size-m{font-size:22px}
+  .balance-number.size-s{font-size:19px}
+  .balance-number.size-xs{font-size:16px}
+  .balance-footer{gap:10px}
+  .stat{min-height:150px}
+  .stat-icon{width:38px;height:38px;border-radius:13px}
   .stat-label{margin-top:13px;font-size:9.5px}
-  .stat-value{font-size:17px}
-  .stat-note{right:14px;bottom:14px}
+  .stat-value{font-size:16px}
+  .stat-value.size-m{font-size:14px}
+  .stat-value.size-s{font-size:12.5px}
+  .stat-value.size-xs{font-size:11.5px}
+  .stat-note{padding-top:8px}
   .two-col,.form-grid,.budget-grid{grid-template-columns:1fr}
   .field.full{grid-column:auto}
   .banner{align-items:flex-start;padding:14px}
   .banner button{padding:8px 9px}
-  .result-grid{grid-template-columns:1fr 1fr}
+  .transaction{grid-template-columns:40px minmax(0,1fr) minmax(0,auto);gap:9px}
+  .transaction-icon{width:40px;height:40px;border-radius:13px}
+  .transaction-amount strong{font-size:10.5px}
+  .account-amount{font-size:10px}
   .mobile-nav{
     position:fixed;right:9px;left:9px;z-index:75;
     bottom:calc(8px + env(safe-area-inset-bottom));min-height:65px;
@@ -459,9 +544,11 @@ button:disabled{cursor:not-allowed;opacity:.55}
     max-width:none;text-align:center;
   }
 }
-@media(max-width:350px){
+@media(max-width:400px){
   .summary{grid-template-columns:1fr}
   .balance-card{grid-column:auto}
+  .stat{min-height:0}
+  .result-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -469,9 +556,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </style>
 </head>
 <body>
-<div class="bg">
-  <i class="orb one"></i><i class="orb two"></i><i class="orb three"></i>
-</div>
+<div class="bg"><i class="orb one"></i><i class="orb two"></i><i class="orb three"></i></div>
 <div class="scrim" id="scrim" onclick="closeMenu()"></div>
 
 <div class="app">
@@ -600,7 +685,11 @@ button:disabled{cursor:not-allowed;opacity:.55}
               </svg>
             </button>
           </div>
-          <div class="balance-number" id="totalBalance">۰ <small>تومان</small></div>
+
+          <div class="balance-amount">
+            <div class="balance-number" id="totalBalance">۰ <small>تومان</small></div>
+          </div>
+
           <div class="balance-footer">
             <div><span>حساب‌های فعال</span><strong id="accountCount">۰ حساب</strong></div>
             <div><span>آخرین ذخیره</span><strong id="lastSaved">همین حالا</strong></div>
@@ -613,7 +702,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
               <path d="M12 19V5m-5 5l5-5 5 5"/>
             </svg>
           </div>
-          <div class="stat-label">درآمد این ماه</div>
+          <div class="stat-label">درآمد ثبت‌شده</div>
           <div class="stat-value" id="monthlyIncome">۰ <small>تومان</small></div>
           <div class="stat-note" id="incomeCount">بدون تراکنش</div>
         </article>
@@ -624,7 +713,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
               <path d="M12 5v14m5-5l-5 5-5-5"/>
             </svg>
           </div>
-          <div class="stat-label">هزینه این ماه</div>
+          <div class="stat-label">هزینه ثبت‌شده</div>
           <div class="stat-value" id="monthlyExpense">۰ <small>تومان</small></div>
           <div class="stat-note" id="expenseCount">بدون تراکنش</div>
         </article>
@@ -746,7 +835,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
           </div>
 
           <div class="modal-note" style="margin:15px 0 0">
-            اگر قالب پیامک بانک تغییر کند، ممکن است لازم باشد الگوی تشخیص نیز به‌روزرسانی شود. قبل از ذخیره، مبلغ و نوع تراکنش را بررسی کنید.
+            اگر قالب پیامک بانک تغییر کند، ممکن است لازم باشد الگوی تشخیص به‌روزرسانی شود. پیش از ذخیره، مبلغ و نوع تراکنش را بررسی کنید.
           </div>
         </article>
       </div>
@@ -878,6 +967,10 @@ button:disabled{cursor:not-allowed;opacity:.55}
             <div class="setting">
               <div><strong>واحد پول</strong><small>تمام مبلغ‌ها با تومان نمایش داده می‌شوند</small></div>
               <strong>تومان</strong>
+            </div>
+            <div class="setting">
+              <div><strong>خلاصه‌کردن عددهای بزرگ</strong><small>نمایش به شکل میلیون و میلیارد در کارت موجودی</small></div>
+              <button class="switch" id="compactSwitch" onclick="toggleCompact(this)"></button>
             </div>
             <div class="setting">
               <div><strong>تأیید تراکنش Shortcuts</strong><small>قبل از ذخیره پیامک، نتیجه نمایش داده شود</small></div>
@@ -1091,7 +1184,7 @@ let db;
 let accounts=[];
 let transactions=[];
 let budgets=[];
-let settings={theme:"light",hideBalance:false,confirmShortcut:true};
+let settings={theme:"light",hideBalance:false,confirmShortcut:true,compactNumbers:false};
 let selectedType="expense";
 let currentFilter="all";
 let parsedTransaction=null;
@@ -1179,10 +1272,30 @@ function faNumber(value){
   return Number(value||0).toLocaleString("fa-IR");
 }
 
+function compactNumber(value){
+  const number=Number(value||0);
+  if(number>=1e9)return faNumber(Math.round(number/1e8)/10)+" میلیارد";
+  if(number>=1e6)return faNumber(Math.round(number/1e5)/10)+" میلیون";
+  if(number>=1e3)return faNumber(Math.round(number/1e2)/10)+" هزار";
+  return faNumber(number);
+}
+
+function displayAmount(value){
+  return settings.compactNumbers?compactNumber(value):faNumber(value);
+}
+
 function faDate(value){
   try{
     return new Date(value).toLocaleDateString("fa-IR",{year:"numeric",month:"short",day:"numeric"});
   }catch{return "امروز"}
+}
+
+function fitNumber(element,text){
+  element.classList.remove("size-m","size-s","size-xs");
+  const length=String(text).replace(/\D/g,"").length;
+  if(length>14)element.classList.add("size-xs");
+  else if(length>11)element.classList.add("size-s");
+  else if(length>8)element.classList.add("size-m");
 }
 
 function navigate(page){
@@ -1326,7 +1439,7 @@ function getAccountLabel(id){
   return account?account.name+(account.last4?" • "+account.last4:""):"بدون حساب";
 }
 
-function bankStyle(bank){
+function bankStyle(bank=""){
   if(bank.includes("ملی"))return ["#cf1727","#ef4d5a","ملی"];
   if(bank.includes("بلو"))return ["#176ee8","#22acd9","بلو"];
   if(bank.includes("آینده"))return ["#a91672","#eb4d9e","آینده"];
@@ -1352,12 +1465,22 @@ function renderSummary(){
   const incomeN=transactions.filter(t=>t.type==="income").length;
   const expenseN=transactions.filter(t=>t.type==="expense").length;
 
-  document.getElementById("totalBalance").innerHTML=settings.hideBalance
-    ?"•••••••• <small>تومان</small>"
-    :`${faNumber(total)} <small>تومان</small>`;
+  const balanceElement=document.getElementById("totalBalance");
+  const balanceText=settings.hideBalance?"••••••••":displayAmount(total);
+  balanceElement.innerHTML=`${balanceText} <small>تومان</small>`;
+  fitNumber(balanceElement,settings.hideBalance?"0":balanceText);
+
+  const incomeElement=document.getElementById("monthlyIncome");
+  const incomeText=displayAmount(income);
+  incomeElement.innerHTML=`${incomeText} <small>تومان</small>`;
+  fitNumber(incomeElement,incomeText);
+
+  const expenseElement=document.getElementById("monthlyExpense");
+  const expenseText=displayAmount(expense);
+  expenseElement.innerHTML=`${expenseText} <small>تومان</small>`;
+  fitNumber(expenseElement,expenseText);
+
   document.getElementById("accountCount").textContent=faNumber(accounts.length)+" حساب";
-  document.getElementById("monthlyIncome").innerHTML=`${faNumber(income)} <small>تومان</small>`;
-  document.getElementById("monthlyExpense").innerHTML=`${faNumber(expense)} <small>تومان</small>`;
   document.getElementById("autoCount").innerHTML=`${faNumber(auto)} <small>از Shortcuts</small>`;
   document.getElementById("incomeCount").textContent=incomeN?faNumber(incomeN)+" تراکنش":"بدون تراکنش";
   document.getElementById("expenseCount").textContent=expenseN?faNumber(expenseN)+" تراکنش":"بدون تراکنش";
@@ -1378,7 +1501,7 @@ function transactionHtml(item){
         <small>${escapeHtml(item.category||"سایر")} • ${item.source==="shortcut"?"Shortcuts":item.source==="sms"?"متن پیامک":"ثبت دستی"}${item.bank?" • "+escapeHtml(item.bank):""}</small>
       </div>
       <div class="transaction-amount">
-        <strong class="${income?"positive":"negative"}">${income?"+":"−"}${faNumber(item.amount)} تومان</strong>
+        <strong class="${income?"positive":"negative"}">${income?"+":"−"}${displayAmount(item.amount)}</strong>
         <small>${faDate(item.date||item.createdAt)}</small>
       </div>
     </div>
@@ -1419,7 +1542,7 @@ function accountHtml(account){
         <strong>${escapeHtml(account.name)}</strong>
         <small>${escapeHtml(account.bank)}${account.last4?" •••• "+escapeHtml(account.last4):""}</small>
       </div>
-      <div class="account-amount">${faNumber(account.balance)} تومان</div>
+      <div class="account-amount">${displayAmount(account.balance)}</div>
     </div>
   `;
 }
@@ -1445,7 +1568,7 @@ function renderBudgets(){
       <article class="budget glass">
         <div class="budget-top"><strong>${escapeHtml(b.category)}</strong><span>${faNumber(percent)}٪ مصرف</span></div>
         <div class="progress"><i style="width:${percent}%;background:${color}"></i></div>
-        <div class="budget-foot"><span>${faNumber(used)} مصرف</span><span>${faNumber(Math.max(0,b.limit-used))} باقی‌مانده</span></div>
+        <div class="budget-foot"><span>${displayAmount(used)} مصرف</span><span>${displayAmount(Math.max(0,b.limit-used))} باقی‌مانده</span></div>
       </article>
     `;
   }).join("");
@@ -1477,8 +1600,8 @@ function emptyHtml(title,text,button,action,small=false){
 function detectBank(text){
   const lower=text.toLowerCase();
   if(/بلو|blubank|bluebank/.test(lower))return "بلوبانک";
-  if(/آینده|بانک آينده|ba24/.test(lower))return "بانک آینده";
-  if(/ملی|بانک ملي|bmi/.test(lower))return "بانک ملی";
+  if(/آینده|آينده|ba24/.test(lower))return "بانک آینده";
+  if(/ملی|ملي|bmi/.test(lower))return "بانک ملی";
   return "بانک نامشخص";
 }
 
@@ -1494,15 +1617,14 @@ function detectType(text){
 function extractAmount(text){
   const normalized=normalizeDigits(text);
   const patterns=[
-    /(?:مبلغ|به مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال)[^\d]{0,20}([\d,\u066C٬،\s]{3,})(?:\s*)(تومان|ریال|ريال)/i,
-    /([\d,\u066C٬،\s]{3,})(?:\s*)(تومان|ریال|ريال)/i
+    /(?:مبلغ|به مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال)[^\d]{0,20}([\d,٬،\s]{3,})(?:\s*)(تومان|ریال|ريال)/i,
+    /([\d,٬،\s]{3,})(?:\s*)(تومان|ریال|ريال)/i
   ];
   for(const pattern of patterns){
     const match=normalized.match(pattern);
     if(match){
       let amount=parseNumber(match[1]);
-      const unit=match[2];
-      if(/ریال|ريال/i.test(unit))amount=Math.round(amount/10);
+      if(/ریال|ريال/i.test(match[2]))amount=Math.round(amount/10);
       return amount;
     }
   }
@@ -1548,7 +1670,7 @@ function parseBankSms(text,source="sms"){
     type,
     amount,
     title,
-    category:type==="income"?"سایر درآمدها":/خرید|خريد/.test(text)?"خرید روزانه":"سایر",
+    category:type==="income"?"سایر":/خرید|خريد/.test(text)?"خرید روزانه":"سایر",
     accountId:"",
     accountLabel:last4?"کارت • "+last4:bank,
     source,
@@ -1657,19 +1779,19 @@ async function saveSetting(key,value){
 }
 
 function applySettings(){
-  document.documentElement.dataset.theme=settings.theme==="dark"?"dark":"";
-  document.getElementById("themeSwitch").classList.toggle("on",settings.theme==="dark");
+  const dark=settings.theme==="dark";
+  document.documentElement.dataset.theme=dark?"dark":"";
+  document.getElementById("themeSwitch").classList.toggle("on",dark);
   document.getElementById("privacySwitch").classList.toggle("on",!!settings.hideBalance);
   document.getElementById("confirmSwitch").classList.toggle("on",settings.confirmShortcut!==false);
-  document.querySelector('meta[name="theme-color"]').content=settings.theme==="dark"?"#080b18":"#101427";
+  document.getElementById("compactSwitch").classList.toggle("on",!!settings.compactNumbers);
+  document.querySelector('meta[name="theme-color"]').content=dark?"#080b18":"#101427";
 }
 
 async function toggleTheme(){
   const dark=settings.theme!=="dark";
   await saveSetting("theme",dark?"dark":"light");
-  document.documentElement.dataset.theme=dark?"dark":"";
-  document.getElementById("themeSwitch").classList.toggle("on",dark);
-  document.querySelector('meta[name="theme-color"]').content=dark?"#080b18":"#101427";
+  applySettings();
 }
 
 async function toggleBalanceSetting(button){
@@ -1683,6 +1805,13 @@ function toggleBalance(){
   saveSetting("hideBalance",settings.hideBalance);
   document.getElementById("privacySwitch").classList.toggle("on",settings.hideBalance);
   renderSummary();
+}
+
+async function toggleCompact(button){
+  button.classList.toggle("on");
+  await saveSetting("compactNumbers",button.classList.contains("on"));
+  renderAll();
+  showToast(settings.compactNumbers?"عددها خلاصه نمایش داده می‌شوند":"عددها کامل نمایش داده می‌شوند");
 }
 
 async function toggleSetting(button,key){
@@ -1707,8 +1836,10 @@ async function exportBackup(){
   const anchor=document.createElement("a");
   anchor.href=url;
   anchor.download=`hesabino-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
   showToast("فایل بکاپ ساخته شد");
 }
 
@@ -1735,9 +1866,11 @@ async function importBackup(event){
 async function confirmReset(){
   if(!confirm("تمام حساب‌ها، تراکنش‌ها و بودجه‌ها پاک شوند؟"))return;
   if(!confirm("این عملیات قابل بازگشت نیست. ادامه می‌دهید؟"))return;
+  const theme=settings.theme;
   for(const store of STORES)await clearStore(store);
   accounts=[];transactions=[];budgets=[];
-  settings={theme:settings.theme,hideBalance:false,confirmShortcut:true};
+  settings={theme,hideBalance:false,confirmShortcut:true,compactNumbers:false};
+  await saveSetting("theme",theme);
   applySettings();
   renderAll();
   showToast("تمام اطلاعات پاک شد");
@@ -1752,7 +1885,8 @@ function shortcutBaseUrl(){
 function copyShortcutUrl(){
   const text=shortcutBaseUrl();
   document.getElementById("shortcutUrl").textContent=text;
-  navigator.clipboard?.writeText(text)
+  if(!navigator.clipboard)return showToast("آدرس را دستی کپی کنید");
+  navigator.clipboard.writeText(text)
     .then(()=>showToast("قالب آدرس کپی شد"))
     .catch(()=>showToast("آدرس را دستی کپی کنید"));
 }
