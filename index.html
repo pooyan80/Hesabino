@@ -884,6 +884,15 @@ svg{display:block}
               <div><strong>حالت تاریک</strong><small>ظاهر مناسب استفاده در شب</small></div>
               <button class="switch" id="themeSwitch" onclick="toggleTheme()"></button>
             </div>
+            <div class="setting">
+           <div>
+            <strong>نسخه حسابینو</strong>
+            <small id="appVersion">در حال بررسی...</small>
+            </div>
+            <button class="secondary" type="button" onclick="checkForAppUpdate()">
+             بررسی آپدیت
+            </button>
+            </div>
           </div>
 
           <div class="notice" style="margin-top:12px">
@@ -1145,6 +1154,7 @@ svg{display:block}
 <script>
 const DB_NAME="hesabino-personal";
 const DB_VERSION=1;
+const APP_VERSION="4.0.0";
 const STORES=["accounts","transactions","budgets","settings"];
 
 let db;
