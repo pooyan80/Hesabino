@@ -1,4 +1,4 @@
-const VERSION = "hesabino-v6";
+const VERSION = "hesabino-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
