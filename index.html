@@ -2061,20 +2061,47 @@ function toToman(amount,unit){
 function extractAmount(text){
   const normalized=normalizeDigits(text);
 
-  const patterns=[
-    /(?:مبلغ|به مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال|پرداخت)[^\d]{0,20}([\d,٬،\s]{3,})\s*(تومان|ریال|ريال|rial)/i,
-    /([\d,٬،\s]{3,})\s*(تومان|ریال|ريال|rial)/i,
-    /(?:مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال|پرداخت)[^\d]{0,12}([\d,٬،]{3,})/i,
-    /(?:^|\n|\s)[+-]\s*([\d,٬،]{3,})/
-  ];
+  // اگر کلمه تومان صریحاً آمده باشد، تبدیل نمی‌شود
+  const tomanPattern=normalized.match(
+    /([\d,،٬\s]{3,})\s*تومان/i
+  );
+  if(tomanPattern){
+    const amount=parseNumber(tomanPattern[1]);
+    if(amount)return amount;
+  }
 
-  for(const pattern of patterns){
-    const match=normalized.match(pattern);
+  // بانک ملی: برداشت:4,000,000- یا واریز:4,000,000+
+  const melliPattern=normalized.match(
+    /(?:برداشت|واریز|واريز|خرید|خريد)\s*:\s*([\d,،٬\s]+)\s*[-+]/
+  );
+  if(melliPattern){
+    const amount=parseNumber(melliPattern[1]);
+    if(amount)return Math.round(amount/10);
+  }
 
-    if(match){
-      const amount=parseNumber(match[1]);
-      if(amount)return toToman(amount,match[2]||"");
-    }
+  // الگوی با واحد ریال
+  const rialPattern=normalized.match(
+    /(?:مبلغ|به مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال|پرداخت)?[^\d]{0,20}([\d,،٬\s]{4,})\s*(?:ریال|ريال|rial|rls?)/i
+  );
+  if(rialPattern){
+    const amount=parseNumber(rialPattern[1]);
+    if(amount)return Math.round(amount/10);
+  }
+
+  // الگوی بدون واحد، بعد از کلمه کلیدی
+  const noUnit=normalized.match(
+    /(?:مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال|پرداخت)[^\d]{0,12}([\d,،٬]{4,})/i
+  );
+  if(noUnit){
+    const amount=parseNumber(noUnit[1]);
+    if(amount)return Math.round(amount/10);
+  }
+
+  // علامت + یا − قبل یا بعد از مبلغ
+  const signed=normalized.match(/(?:^|\n|\s)[+-]\s*([\d,،٬]{4,})|([\d,،٬]{4,})\s*[-+]/);
+  if(signed){
+    const amount=parseNumber(signed[1]||signed[2]);
+    if(amount)return Math.round(amount/10);
   }
 
   return 0;
