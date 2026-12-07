@@ -2600,7 +2600,41 @@ function activateNewServiceWorker(worker){
     type: "SKIP_WAITING"
   });
 }
+async function checkForAppUpdate(){
+  if(!("serviceWorker" in navigator)){
+    showToast("مرورگر از به‌روزرسانی آفلاین پشتیبانی نمی‌کند");
+    return;
+  }
 
+  try{
+    showToast("در حال بررسی نسخه جدید...");
+
+    const registration=await navigator.serviceWorker.getRegistration("./");
+
+    if(!registration){
+      await registerServiceWorker();
+      showToast("سیستم به‌روزرسانی فعال شد");
+      return;
+    }
+
+    await registration.update();
+
+    if(registration.waiting){
+      activateNewServiceWorker(registration.waiting);
+      return;
+    }
+
+    setTimeout(()=>{
+      if(!registration.installing&&!registration.waiting){
+        showToast("آخرین نسخه حسابینو نصب است");
+      }
+    },1800);
+
+  }catch(error){
+    console.error(error);
+    showToast("بررسی آپدیت انجام نشد؛ اتصال اینترنت را بررسی کنید");
+  }
+}
 function showToast(message){
   const toast=document.getElementById("toast");
 
@@ -2639,12 +2673,16 @@ async function init(){
     await openDatabase();
     await loadData();
 
+    const versionElement=document.getElementById("appVersion");
+    if(versionElement)versionElement.textContent="نسخه "+APP_VERSION;
+
     document.getElementById("shortcutUrl").textContent=shortcutBaseUrl();
 
     await requestPersistentStorage();
     await registerServiceWorker();
     showInitialLock();
     await processShortcutInput();
+    
   }catch(error){
     console.error(error);
     document.getElementById("storageStatus").textContent="خطا در پایگاه داده";
