@@ -2061,16 +2061,21 @@ function renderReports(){
     : emptyHtml("هزینه‌ای ثبت نشده","گزارش دسته‌ها پس از ثبت هزینه نمایش داده می‌شود.","ثبت هزینه","openTransaction()",true);
 }
 
-function detectBank(text){
-  const lower=text.toLowerCase();
+function detectBank(text,hint=""){
+  if(hint)return hint;
 
+  const lower=text.toLowerCase();
   if(/بلو|blubank|bluebank/.test(lower))return "بلوبانک";
   if(/پاسارگاد|pasargad|\bbpi\b|\bpep\b/.test(lower))return "بانک پاسارگاد";
   if(/ملی|ملي|\bbmi\b/.test(lower))return "بانک ملی";
 
+  // تشخیص قالب پاسارگاد: شناسه نقطه‌دار + علامت + یا −
+  if(/^\d{3}\.\d{3}\.\d+\.\d+\s*[\r\n]+\s*[+\-][\d,]+/m.test(text)){
+    return "بانک پاسارگاد";
+  }
+
   return "بانک نامشخص";
 }
-
 function detectType(text){
   const normalized=normalizeDigits(text);
 
@@ -2082,11 +2087,17 @@ function detectType(text){
 
   if(incomeWords.test(normalized)&&!expenseWords.test(normalized))return "income";
   if(expenseWords.test(normalized))return "expense";
-  if(/(^|\n|\s)\+\s*[\d,]+/.test(normalized))return "income";
+
+  // پاسارگاد: علامت + یا − ابتدای خط
+  const signMatch=normalized.match(/(?:^|\n)\s*([+\-])\s*[\d,،٬]/m);
+  if(signMatch)return signMatch[1]==="+"?"income":"expense";
+
+  // علامت عمومی
+  if(/(^|\n|\s)\+\s*[\d,،٬]+/.test(normalized))return "income";
+  if(/(^|\n|\s)-\s*[\d,،٬]+/.test(normalized))return "expense";
 
   return "expense";
 }
-
 function toToman(amount,unit){
   if(/تومان/i.test(unit||""))return amount;
   return Math.round(amount/10);
@@ -2095,7 +2106,8 @@ function toToman(amount,unit){
 function extractAmount(text){
   let normalized=normalizeDigits(text);
 
-  // حذف بخش موجودی تا عدد مانده با مبلغ اشتباه گرفته نشود
+  // حذف بخش مانده تا با مبلغ اشتباه گرفته نشود
+  normalized=normalized.replace(/مانده\s*:\s*[\d,،٬\s]+/gi," ");
   normalized=normalized.replace(/موجودی[\s\S]*/i," ");
 
   // اگر کلمه تومان صریحاً آمده باشد
@@ -2114,7 +2126,16 @@ function extractAmount(text){
     if(amount)return Math.round(amount/10);
   }
 
-  // الگوی ریال (بلوبانک و بیشتر بانک‌ها)
+  // پاسارگاد: +1,000,000 یا -511,000 در ابتدای خط
+  const pasargadPattern=normalized.match(
+    /(?:^|\n)\s*[+\-]\s*([\d,،٬]+)/m
+  );
+  if(pasargadPattern){
+    const amount=parseNumber(pasargadPattern[1]);
+    if(amount)return Math.round(amount/10);
+  }
+
+  // الگوی ریال
   const rialPattern=normalized.match(
     /([\d,،٬\s]{4,})\s*(?:ریال|ريال|rial|rls?)/i
   );
@@ -2123,7 +2144,7 @@ function extractAmount(text){
     if(amount)return Math.round(amount/10);
   }
 
-  // بعد از کلمه کلیدی، بدون واحد
+  // بعد از کلمه کلیدی بدون واحد
   const noUnit=normalized.match(
     /(?:مبلغ|برداشت|واریز|واريز|خرید|خريد|کسر|انتقال|پرداخت)[^\d]{0,12}([\d,،٬]{4,})/i
   );
@@ -2132,10 +2153,10 @@ function extractAmount(text){
     if(amount)return Math.round(amount/10);
   }
 
-  // علامت + یا −
-  const signed=normalized.match(/(?:^|\n|\s)[+-]\s*([\d,،٬]{4,})|([\d,،٬]{4,})\s*[-+]/);
+  // علامت + یا − قبل از مبلغ
+  const signed=normalized.match(/(?:^|\n|\s)[+\-]\s*([\d,،٬]{3,})/m);
   if(signed){
-    const amount=parseNumber(signed[1]||signed[2]);
+    const amount=parseNumber(signed[1]);
     if(amount)return Math.round(amount/10);
   }
 
