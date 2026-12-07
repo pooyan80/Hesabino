@@ -1,9 +1,10 @@
-const VERSION = "hesabino-v4";
+const VERSION = "hesabino-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./logo.png"
+  "./logo.png",
+  "./hesabino-v42.js"
 ];
 
 self.addEventListener("install", event => {
@@ -29,7 +30,7 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("message", event => {
-  if (event.data?.type === "SKIP_WAITING") {
+  if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
 });
@@ -42,13 +43,11 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
-  // صفحات همیشه ابتدا از اینترنت گرفته می‌شوند.
-  // در حالت آفلاین، نسخه کش‌شده باز می‌شود.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request, { cache: "no-store" })
         .then(response => {
-          if (response?.ok) {
+          if (response && response.ok) {
             const copy = response.clone();
 
             caches.open(VERSION).then(cache => {
@@ -75,13 +74,11 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // فایل‌های اصلی با روش Stale While Revalidate:
-  // نسخه کش‌شده سریع نمایش داده می‌شود و نسخه جدید در پس‌زمینه می‌آید.
   event.respondWith(
     caches.match(request).then(cachedResponse => {
       const networkResponse = fetch(request, { cache: "no-store" })
         .then(response => {
-          if (response?.ok) {
+          if (response && response.ok) {
             const copy = response.clone();
 
             caches.open(VERSION).then(cache => {
