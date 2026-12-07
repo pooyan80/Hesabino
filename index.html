@@ -1302,6 +1302,27 @@ function faNumber(value){
   return Number(value||0).toLocaleString("fa-IR");
 }
 
+  function attachAmountFormatting(input){
+  if(!input)return;
+
+  input.setAttribute("inputmode","numeric");
+  input.setAttribute("dir","ltr");
+  input.style.textAlign="right";
+
+  input.addEventListener("input",()=>{
+    const digits=normalizeDigits(input.value).replace(/\D/g,"");
+
+    input.value=digits
+      ? Number(digits).toLocaleString("en-US")
+      : "";
+  });
+}
+
+function initAmountInputs(){
+  ["txAmount","accountBalance","budgetLimit"].forEach(id=>{
+    attachAmountFormatting(document.getElementById(id));
+  });
+}
 function faDate(value){
   try{
     return new Date(value).toLocaleDateString("fa-IR",{
@@ -1426,7 +1447,9 @@ function openTransaction(id=null){
     document.getElementById("transactionModalTitle").textContent="ویرایش تراکنش";
     document.getElementById("transactionSubmit").textContent="ذخیره تغییرات";
     setType(transaction.type);
-    document.getElementById("txAmount").value=transaction.amount;
+    document.getElementdocument.getElementById("txAmount").value=
+     Number(transaction.amount||0).toLocaleString("en-US");
+     ById("txAmount").value=transaction.amount;
     document.getElementById("txTitle").value=transaction.title||"";
     document.getElementById("txCategory").value=transaction.category||"سایر";
     document.getElementById("txAccount").value=transaction.accountId||"";
@@ -1541,7 +1564,8 @@ function openAccount(id=null){
     document.getElementById("accountName").value=account.name||"";
     document.getElementById("accountBank").value=account.bank||"سایر";
     document.getElementById("accountLast4").value=account.last4||"";
-    document.getElementById("accountBalance").value=account.balance||0;
+    document.getEldocument.getElementById("accountBalance").value=Number(account.balance||0).toLocaleString("en-US");
+    ementById("accountBalance").value=account.balance||0;
   }
 
   openModal("accountModal");
@@ -2672,6 +2696,7 @@ async function init(){
   try{
     await openDatabase();
     await loadData();
+    initAmountInputs();
 
     const versionElement=document.getElementById("appVersion");
     if(versionElement)versionElement.textContent="نسخه "+APP_VERSION;
